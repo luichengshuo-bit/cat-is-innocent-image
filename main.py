@@ -137,7 +137,6 @@ def render_scene():
     r.fill_rect(0, 505, WIDTH, 10, (170, 155, 135))
 
     # Tilted hanging picture frame on wall (adds life to upper wall)
-    # Rotated feel via polygon offset
     frame_poly = [(250, 140), (430, 110), (450, 260), (270, 290)]
     r.fill_polygon(frame_poly, FRAME_DARK)
     inner_frame_poly = [(265, 155), (415, 130), (430, 245), (280, 270)]
@@ -171,20 +170,19 @@ def render_scene():
     r.fill_ellipse(635, 670, 55, 30, GREEN)
     r.fill_ellipse(600, 540, 45, 25, GREEN)
 
-    # 3. HIGH-CONTRAST, HIGHLY VISIBLE PAWPRINT TRAIL (Light tan pawprints directly on dark soil & floor, leading to cat)
-    # Trail clearly marches from the soil (x=660, y=625) across to cat's paws (x=380, y=740)
+    # 3. HIGH-CONTRAST, HIGHLY VISIBLE PAWPRINT TRAIL (Bright, larger pawprints directly on dark soil & floor, leading to cat)
     print_positions = [
         (640, 630),
-        (560, 665),
-        (480, 635),
-        (400, 670),
+        (555, 665),
+        (470, 635),
+        (395, 670),
     ]
     for px, py in print_positions:
-        # High contrast tan/earth pawprints so they read instantly at thumbnail size
-        r.fill_circle(px, py, 22, (130, 95, 75))
-        r.fill_circle(px - 18, py - 16, 10, (130, 95, 75))
-        r.fill_circle(px, py - 24, 10, (130, 95, 75))
-        r.fill_circle(px + 18, py - 16, 10, (130, 95, 75))
+        # Brightened tan/earth pawprints with larger radius so they pop instantly at thumbnail size
+        r.fill_circle(px, py, 25, (160, 120, 95))
+        r.fill_circle(px - 20, py - 18, 12, (160, 120, 95))
+        r.fill_circle(px, py - 27, 12, (160, 120, 95))
+        r.fill_circle(px + 20, py - 18, 12, (160, 120, 95))
 
     # 4. THE CAT (Larger, commanding, deadpan innocent)
     cat_cx, cat_cy = 310, 390
@@ -289,7 +287,7 @@ def create_chunk(chunk_type, data):
     return chunk
 
 if __name__ == '__main__':
-    print("Rendering perfectly revised 'The Cat Is Innocent'...")
+    print("Rendering finally polished 'The Cat Is Innocent'...")
     pixel_data = render_scene()
     
     out_path = '/output/entry.png'
